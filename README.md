@@ -5,6 +5,25 @@ every book that has been loaded into the collection, grouped into shelves,
 with cover and spine views, star ratings, read marks, reader labels, custom
 lists, series views, editable book details, and a link to the file in Dropbox.
 
+## Back button
+
+Since v28 (Dec 28, 2026) the phone back button steps back one screen
+at a time instead of closing the app, the same behaviour as My Fitness
+v40. Every screen and popup is a history entry carrying a snapshot of
+what is showing: the Spine/Cover view, the Filters popup, a flipped-up
+cover, book details with its edit form and genre picker, Lists with a
+selected list and its Edit, Add books, Rename, and delete-confirmation
+modes, the series view, the delete-book confirmation, and About. Back
+closes whatever is on top first, then steps back through the screens
+you came from, and only leaves Bookshelf from the shelves with nothing
+open. Close, Cancel, All lists, tapping outside, and Escape retire the
+closed screen's entry at once, so the next back press never reopens
+something already closed and never does nothing. Back in the edit form
+cancels the edit, the same as Cancel. Search, filters, sort, and list
+state are preserved when stepping back. The page is network-first, so
+the new code arrives on the next open; the cache bump clears the old
+shell.
+
 ## Views
 
 Spine view is the default. It shows the books as
@@ -23,7 +42,7 @@ The, reads a leading number as words, and ignores punctuation. The
 year range is shown for release date and date added sorts. Tap a spine and the book slides
 out of the shelf and turns around to show its cover. Tap the cover to open
 the book's details. Tap anywhere else to put the book back on the shelf.
-The details dialog only closes with its Close button. Cover view shows the
+The details dialog closes with its Close button, the Escape key, or the phone back button; tapping outside it does not close it. Cover view shows the
 book covers in a grid. In a book's details, the cover sits on the left with
 the title, the series name when the book belongs to a series, rating, Google rating, release date, year when a full date is also known, pages, genres, publisher, ISBN when one is known, and language when one is known,
 and Read button beside it, in that order, while they fit. Tap the series
@@ -190,7 +209,7 @@ and author on that site.
 
 ## Cache version
 
-The service worker cache is named `bookshelf-v27`. When the app shell
+The service worker cache is named `bookshelf-v28`. When the app shell
 changes in a way old cached copies must not serve, bump the version in
-the `CACHE` constant in `worker.js` (for example to `bookshelf-v27`) and
+the `CACHE` constant in `worker.js` (for example to `bookshelf-v28`) and
 deploy. The new worker then clears the old cache on activation.

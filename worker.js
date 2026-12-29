@@ -1720,7 +1720,7 @@ const MANIFEST = {
 };
 
 const SERVICE_WORKER = `
-const CACHE = "bookshelf-v27";
+const CACHE = "bookshelf-v28";
 const STATIC = ["/", "/manifest.json", "/icon.svg"];
 self.addEventListener("install", function (event) {
   event.waitUntil(
@@ -2085,24 +2085,26 @@ function pageHtml() {
     <input type="search" id="aboutSearch" placeholder="Search help" aria-label="Search help">
     <p class="muted" id="aboutNoMatch" hidden>No matches in the help.</p>
     <p>Bookshelf is the shelf for the books in the house. It shows every book that has been loaded in, with its cover, details, and a link to the file in Dropbox. Use the search box at the top to find a topic, and tap a heading to open or close its section.</p>
+    <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Back button</h3>
+    <p>On a phone, the back button steps back one screen at a time instead of closing Bookshelf. It closes whatever is on top first, such as the genre picker, the edit form, a delete confirmation, the series view, a book's details, Lists, About, the Filters popup, or a flipped-up cover, then steps back through the screens you came from, and only leaves Bookshelf from the shelves with nothing open. The Close, Cancel, and All lists buttons do the same thing as back, so the next back press never reopens something you already closed or does nothing. Pressing back in the edit form cancels the edit, the same as tapping Cancel, so save first if you want to keep your changes. Your search, filters, sort, and place in a list stay as you left them when you step back.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Views</h3>
     <p>Bookshelf has two views, Spine and Cover. It opens on Spine view. Use the Spine and Cover buttons under Lists and About to switch. Bookshelf shows the book covers in a grid in Cover view. A book with no cover shows its title and author inside its box instead. Tap any cover to open the book.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Shelves</h3>
     <p>Books are grouped into shelves. Each shelf has a heading and a count. What the shelves group by depends on the sort you pick. Sorting by author groups books by the first letter of the author name, the same as sorting by title groups by the first letter of the title's first significant word, ignoring A, An, and The at the start. In Spine view the shelves are packed with spines instead, and each shelf has a plaque showing the range of books on it.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Spine view</h3>
-    <p>Spine view shows the books as shelves of spines, like books on a real shelf. Each spine shows the title and author on two lines. Each spine also carries one of four designs, gold bands, chevrons, dots, or a two-tone top, picked per book and kept the same every time you open the app. Each shelf is packed full, with the spines sharing its width exactly so no space is left at the end. A brass plaque in the middle at the top of the shelf shows the first and last books on it, for example AB - AL. The range follows the sort you picked. The labels are short, two to four letters from the first significant word, spelling the word out and reaching into the next word when titles share a word, as in STAR T - STAR W. A shelf filled by one series shows the series name and its book numbers instead. Tap a spine and the book slides out of the shelf and turns around to show its cover. Tap the cover to open the book's details. Tap anywhere else to put the book back on the shelf.</p></section>
+    <p>Spine view shows the books as shelves of spines, like books on a real shelf. Each spine shows the title and author on two lines. Each spine also carries one of four designs, gold bands, chevrons, dots, or a two-tone top, picked per book and kept the same every time you open the app. Each shelf is packed full, with the spines sharing its width exactly so no space is left at the end. A brass plaque in the middle at the top of the shelf shows the first and last books on it, for example AB - AL. The range follows the sort you picked. The labels are short, two to four letters from the first significant word, spelling the word out and reaching into the next word when titles share a word, as in STAR T - STAR W. A shelf filled by one series shows the series name and its book numbers instead. Tap a spine and the book slides out of the shelf and turns around to show its cover. Tap the cover to open the book's details. Tap anywhere else, or press the back button, to put the book back on the shelf.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Sorting</h3>
     <p>The Sort box in the Filters popup offers Title, Author (last name), Author (first name), Genre, Release date, and Date added. Title sorting ignores a leading A, An, or The, reads a leading number as words, so 1984 files under N, and ignores punctuation, so Don't files as Dont. Author (last name) sorts by the last word of the author name. Genre sorting uses the first genre listed for a book, and each book sits on one shelf only. Release date uses the published date, or the year when no full date is known. Date added uses the day the book was added. The Ascending and Descending button flips the order.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Search</h3>
     <p>The search box matches words in the title or the author name. Clear it to see all books again.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Filters</h3>
-    <p>The search box stays on the page. Tap Filters to open the rest of the controls: Sort, Ascending and Descending, the All, Randy, and Lisa reader buttons, the Genre box, and the Read box. Tap Filters again, tap Close, or tap outside the box to close it. Randy shows books marked for Randy and books marked for All. Lisa shows books marked for Lisa and books marked for All. The Genre box lists 31 genres in alphabetical order. Picking one narrows the shelves to books in that genre and its subgenres, so Fiction includes Historical Fiction, Classics, and Magical Realism. The Read box shows all books, only books marked Read, or only books not yet read.</p></section>
+    <p>The search box stays on the page. Tap Filters to open the rest of the controls: Sort, Ascending and Descending, the All, Randy, and Lisa reader buttons, the Genre box, and the Read box. Tap Filters again, tap Close, tap outside the box, or press the back button to close it. Randy shows books marked for Randy and books marked for All. Lisa shows books marked for Lisa and books marked for All. The Genre box lists 31 genres in alphabetical order. Picking one narrows the shelves to books in that genre and its subgenres, so Fiction includes Historical Fiction, Classics, and Magical Realism. The Read box shows all books, only books marked Read, or only books not yet read.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Jump to and back to top</h3>
     <p>The jump-to row under the search box has the letters A to Z and a hash for the rest. Tap a letter to jump to the books starting with that letter. It works in both views. The letters follow the sort, so a book starting with A, An, or The sits under the letter of its first significant word. When you have scrolled down the page, a Back to top button appears at the bottom right. Tap it to go back to the top. The Back to top button also appears in the Lists view when you have scrolled down a list.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Book details</h3>
-    <p>Tap any book to open its details. The cover sits on the left, with the title, the series name when the book belongs to a series, your rating with the Read button beside the stars, the Google rating with its number of ratings in brackets when one is known, the Hardcover rating with its number of ratings in brackets when one is known, release date, year when a full date is also known, pages, genres, publisher, ISBN when one is known, and language when one is known beside it, in that order, while they fit. A section that would run past the bottom of the cover moves under the cover whole, with the sections after it, so a label and its value never split apart. The description comes right after the last field, under the cover. Then come the Reader dropdown, the List dropdown with its + button, and the Dropbox and source links. Tap Edit beside the title to change the book's details: the title, author, series name, book number, cover photo, description, release date, year, pages, publisher, ISBN, language, and genres. Tap Refresh beside Edit to look the book up again on the internet and update its details and cover. Changing the series name or book number turns automatic updates off for the book, the same as changing any other field except the title or author. Saving updates the book at once, and the Dropbox file is renamed to match on the next nightly check when the title or author changed. Tap Close to go back to the shelves.</p></section>
+    <p>Tap any book to open its details. The cover sits on the left, with the title, the series name when the book belongs to a series, your rating with the Read button beside the stars, the Google rating with its number of ratings in brackets when one is known, the Hardcover rating with its number of ratings in brackets when one is known, release date, year when a full date is also known, pages, genres, publisher, ISBN when one is known, and language when one is known beside it, in that order, while they fit. A section that would run past the bottom of the cover moves under the cover whole, with the sections after it, so a label and its value never split apart. The description comes right after the last field, under the cover. Then come the Reader dropdown, the List dropdown with its + button, and the Dropbox and source links. Tap Edit beside the title to change the book's details: the title, author, series name, book number, cover photo, description, release date, year, pages, publisher, ISBN, language, and genres. Tap Refresh beside Edit to look the book up again on the internet and update its details and cover. Changing the series name or book number turns automatic updates off for the book, the same as changing any other field except the title or author. Saving updates the book at once, and the Dropbox file is renamed to match on the next nightly check when the title or author changed. Tap Close, or press the back button, to go back to the shelves. Pressing back while editing cancels the edit first, the same as tapping Cancel.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Series</h3>
-    <p>When a book belongs to a series, its details show the series name beside the word Series, with the book number after it when one is known. Tap the series name to see every book in the series in book-number order, with books that have no number at the end in release-date order. Tap a book there to open its details. Books that are not in a series show no Series row.</p></section>
+    <p>When a book belongs to a series, its details show the series name beside the word Series, with the book number after it when one is known. Tap the series name to see every book in the series in book-number order, with books that have no number at the end in release-date order. Tap a book there to open its details, and press the back button to return to the series. Books that are not in a series show no Series row.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Editing details and automatic updates</h3>
     <p>Covers are saved in Bookshelf itself, so they load fast and keep working even if the site they came from takes the picture down. To change a cover, tap Edit and choose a photo from your device, or click the paste box under the cover photo and paste an image, up to 5 MB. When you change anything other than the title or author, Bookshelf stops refreshing that book's details automatically, so your changes are never overwritten. The details show a note when updates are off for a book, with a button to turn them back on. Changing only the title or author still refreshes the book's details. Books with no cover get one filled in overnight when a cover is found for them.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Deleting a book</h3>
@@ -2114,7 +2116,7 @@ function pageHtml() {
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Reader field</h3>
     <p>The Reader dropdown in the details says who the book is for: Randy, Lisa, or All. It sits beside the word Reader. Change it and it saves at once. The book's file in Dropbox moves to the matching folder at the next nightly check.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Lists</h3>
-    <p>The Lists button opens your own lists. Create a list with a name, then open it and use Add books to search the shelves and add books to it. In Edit mode you can move books up or down and remove them. Each book shows its position number: type new numbers and tap Save order to reorder the list, and a blank or invalid number leaves that book where it was. Rename changes the name. Delete removes the list, not the books. A book can sit in as many lists as you like. In a book's details, pick a list from the List dropdown and tap + to add the book to it.</p></section>
+    <p>The Lists button opens your own lists. Create a list with a name, then open it and use Add books to search the shelves and add books to it. In Edit mode you can move books up or down and remove them. Each book shows its position number: type new numbers and tap Save order to reorder the list, and a blank or invalid number leaves that book where it was. Rename changes the name. Delete removes the list, not the books. A book can sit in as many lists as you like. In a book's details, pick a list from the List dropdown and tap + to add the book to it. The back button steps back from a book to its list, from a list to all your lists, and then to the shelves.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Dropbox links</h3>
     <p>When a book has a file in Dropbox, its details show a small Open in Dropbox button. Next to it is a link to Open Library, Google Books, or Hardcover, whichever the book's details came from. The Dropbox link opens the file in a new tab so you can read or download it.</p></section>
     <section class="aboutsec collapsed" data-about-section><h3 class="abouthead">Passcode</h3>
@@ -2145,6 +2147,211 @@ var listView = { selectedId: null, edit: false, picker: false, pickerQuery: "", 
 var noticeTimer = null;
 
 function $(id) { return document.getElementById(id); }
+
+// ---- Back button / history (v28, Dec 28, 2026) ----
+// Randy: pressing the phone back button shut the app instead of
+// going back a screen, the same fix as My Fitness v40. Every screen
+// and popup is a history entry carrying a snapshot of what is
+// showing (view, Filters, flipped cover, book details and its edit
+// form and genre picker, Lists and its modes, series, delete
+// confirmation, About), so system back walks back through them in
+// order and only leaves the app from the shelves with nothing open.
+//
+// A close the user makes with a button (Close, Cancel, All lists,
+// tapping outside, Escape) rewrites the current entry to what is
+// showing after the close and marks the closed screen's entries
+// dead, all at once, so the next back press skips straight past
+// them: it never reopens something already closed and never lands
+// on a screen that is already showing (a dead press). A screen
+// closed underneath a newer one (the Filters popup when Lists
+// opens, the flipped cover when its details open, Edit mode when
+// Done is tapped with the picker still open) is only marked dead,
+// and back skips it the same way. Forward reopens screens from
+// their snapshots, except dead ones, which it skips back over.
+var navStack = [];
+var navDepth = 0;
+var flipBookId = null;
+
+// What each screen contains, so closing it also retires the
+// entries of the screens inside it.
+var NAV_CONTAINS = {
+  detail: ["detail", "edit", "genre"],
+  edit: ["edit", "genre"],
+  lists: ["lists", "list", "listEdit", "listPicker", "listRename", "listDeleteConfirm"],
+  list: ["list", "listEdit", "listPicker", "listRename", "listDeleteConfirm"]
+};
+
+function navSnapshot() {
+  var listsOpen = !$("listsOverlay").hidden;
+  var detailOpen = !$("detailOverlay").hidden && state.detailId !== null;
+  return {
+    view: state.view,
+    filters: !$("filtersPanel").hidden,
+    flipId: flipBookId,
+    detailId: detailOpen ? state.detailId : null,
+    editing: detailOpen ? !!detailEditing : false,
+    genre: detailOpen && detailEditing ? !!genrePanelOpen : false,
+    listsOpen: listsOpen,
+    listId: listsOpen ? listView.selectedId : null,
+    listEdit: listsOpen ? !!listView.edit : false,
+    listPicker: listsOpen ? !!listView.picker : false,
+    listRename: listsOpen ? !!listView.renaming : false,
+    listDeleteConfirm: listsOpen ? !!listView.confirmingDelete : false,
+    series: $("seriesOverlay").hidden ? null : seriesName,
+    deleteId: $("deleteOverlay").hidden ? null : deleteBookId,
+    about: !$("aboutOverlay").hidden
+  };
+}
+
+function navUrl() { return location.pathname + location.search + location.hash; }
+
+function navPush(kind) {
+  navStack.length = navDepth + 1;
+  navDepth++;
+  navStack[navDepth] = { kind: kind, dead: false, snap: navSnapshot() };
+  try { history.pushState({ bsDepth: navDepth }, "", navUrl()); } catch (e) { /* history unavailable: in-app buttons still work */ }
+}
+
+// The user closed a screen themselves: the screen is already gone
+// from the page, so rewrite the current entry to match and retire
+// the closed screen's entries. No traversal happens here, so a
+// fast tap on the next book can never be undone by a late popstate.
+function navClose(kind) {
+  var contains = NAV_CONTAINS[kind] || [kind];
+  for (var d = navDepth; d >= 1; d--) {
+    var entry = navStack[d];
+    if (entry && !entry.dead && entry.kind === kind) {
+      for (var i = d; i <= navDepth; i++) {
+        if (navStack[i] && contains.indexOf(navStack[i].kind) !== -1) navStack[i].dead = true;
+      }
+      break;
+    }
+  }
+  if (navStack[navDepth]) navStack[navDepth].snap = navSnapshot();
+  try { history.replaceState({ bsDepth: navDepth }, "", navUrl()); } catch (e) { /* see navPush */ }
+}
+
+// Show exactly what a snapshot says, changing only what differs, so
+// an edit form, a typed list position, or a picker search that is
+// still on screen underneath is never rebuilt and lost.
+function navApply(snap) {
+  if (snap.view !== state.view) {
+    state.view = snap.view;
+    $("coverView").classList.toggle("active", snap.view === "cover");
+    $("spineView").classList.toggle("active", snap.view === "spine");
+    render();
+  }
+  setFiltersOpenRaw(snap.filters);
+  if (snap.listsOpen) {
+    var listsChanged = $("listsOverlay").hidden ||
+      listView.selectedId !== snap.listId || !!listView.edit !== snap.listEdit ||
+      !!listView.picker !== snap.listPicker || !!listView.renaming !== snap.listRename ||
+      !!listView.confirmingDelete !== snap.listDeleteConfirm;
+    var kept = listsChanged ? captureListInputs() : null;
+    listView.selectedId = snap.listId;
+    listView.edit = snap.listEdit;
+    listView.picker = snap.listPicker;
+    listView.renaming = snap.listRename;
+    listView.confirmingDelete = snap.listDeleteConfirm;
+    $("listsOverlay").hidden = false;
+    if (listsChanged) { renderLists(); restoreListInputs(kept); }
+  } else {
+    $("listsOverlay").hidden = true;
+  }
+  $("aboutOverlay").hidden = !snap.about;
+  if (snap.flipId !== null && snap.flipId !== undefined && bookById(snap.flipId)) {
+    if ($("flipOverlay").hidden || flipBookId !== snap.flipId) openFlipRaw(snap.flipId);
+  } else {
+    closeFlipRaw(false);
+  }
+  if (snap.detailId !== null && snap.detailId !== undefined && bookById(snap.detailId)) {
+    if ($("detailOverlay").hidden || state.detailId !== snap.detailId) {
+      openDetailRaw(snap.detailId, snap.editing);
+    } else if (!!detailEditing !== snap.editing) {
+      detailEditing = snap.editing;
+      editGenres = snap.editing ? validPickedGenres(bookById(snap.detailId).genres) : null;
+      genreExpanded = {};
+      genrePanelOpen = false;
+      renderDetail();
+    }
+    if (snap.editing) setGenrePanelRaw(snap.genre);
+  } else {
+    closeDetailRaw();
+  }
+  if (snap.series) {
+    if ($("seriesOverlay").hidden || seriesName !== snap.series) {
+      seriesName = snap.series;
+      renderSeries();
+      $("seriesOverlay").hidden = false;
+    }
+  } else {
+    closeSeriesRaw();
+  }
+  var deleteBook = snap.deleteId !== null && snap.deleteId !== undefined ? bookById(snap.deleteId) : null;
+  if (deleteBook) openDeleteBookRaw(deleteBook);
+  else closeDeleteBookRaw();
+  updateTopBtn();
+}
+
+// Typed-but-unsaved Lists inputs, kept across a back step that
+// re-renders the list (closing the picker, say, while position
+// numbers are typed in Edit mode).
+function captureListInputs() {
+  var kept = { positions: {} };
+  var name = $("newListName");
+  if (name) kept.newListName = name.value;
+  var rename = $("renameInput");
+  if (rename) kept.renameInput = rename.value;
+  document.querySelectorAll("#listsBody .listpos").forEach(function (inp) {
+    kept.positions[inp.getAttribute("data-book-id")] = inp.value;
+  });
+  return kept;
+}
+
+function restoreListInputs(kept) {
+  if (!kept) return;
+  var name = $("newListName");
+  if (name && kept.newListName !== undefined) name.value = kept.newListName;
+  var rename = $("renameInput");
+  if (rename && kept.renameInput !== undefined) rename.value = kept.renameInput;
+  document.querySelectorAll("#listsBody .listpos").forEach(function (inp) {
+    var v = kept.positions[inp.getAttribute("data-book-id")];
+    if (v !== undefined) inp.value = v;
+  });
+}
+
+function navInit() {
+  navDepth = 0;
+  navStack = [{ kind: "root", dead: false, snap: navSnapshot() }];
+  try { history.replaceState({ bsDepth: 0 }, "", navUrl()); } catch (e) { /* see navPush */ }
+}
+
+window.addEventListener("popstate", function (event) {
+  var st = event.state || {};
+  var depth = typeof st.bsDepth === "number" ? st.bsDepth : null;
+  var entry = depth !== null ? navStack[depth] : null;
+  if (!entry) {
+    // An entry this page load did not create (a reload left older
+    // entries behind, or the hash was set from outside). Land on
+    // the shelves, or keep stepping back if already there.
+    if (JSON.stringify(navSnapshot()) === JSON.stringify(navStack[0].snap)) {
+      if (depth === null || depth > 0) history.back();
+      return;
+    }
+    navDepth = 0;
+    navApply(navStack[0].snap);
+    return;
+  }
+  navDepth = depth;
+  // Skip entries the user already closed, and entries showing
+  // exactly what is already on screen, so one back press always
+  // changes something, or leaves the app from the shelves.
+  if (entry.dead || JSON.stringify(entry.snap) === JSON.stringify(navSnapshot())) {
+    history.back();
+    return;
+  }
+  navApply(entry.snap);
+});
 
 function esc(value) {
   return String(value === null || value === undefined ? "" : value)
@@ -2921,9 +3128,9 @@ function starStepsHtml(rating) {
   return html;
 }
 
-function openDetail(id) {
+function openDetailRaw(id, editing) {
   state.detailId = id;
-  detailEditing = false;
+  detailEditing = !!editing;
   editGenres = null;
   genreExpanded = {};
   genrePanelOpen = false;
@@ -2932,13 +3139,27 @@ function openDetail(id) {
   if (window.requestAnimationFrame) window.requestAnimationFrame(layoutDetail);
 }
 
-function closeDetail() {
+function openDetail(id) {
+  // Opening a book from the shelves also closes the Filters popup
+  // (the tap lands outside it); retire its entry first so back
+  // from the book goes to the shelves, not the popup.
+  if (!$("filtersPanel").hidden) { setFiltersOpenRaw(false); navClose("filters"); }
+  openDetailRaw(id, false);
+  navPush("detail");
+}
+
+function closeDetailRaw() {
   state.detailId = null;
   detailEditing = false;
   editGenres = null;
   genreExpanded = {};
   genrePanelOpen = false;
   $("detailOverlay").hidden = true;
+}
+
+function closeDetail() {
+  closeDetailRaw();
+  navClose("detail");
 }
 
 var detailEditing = false;
@@ -3217,13 +3438,24 @@ function renderGenrePanel() {
   panel.scrollTop = scroll;
 }
 
-function setGenrePanel(open) {
+function setGenrePanelRaw(open) {
   var panel = $("genrePanel");
   var field = $("genreField");
-  if (!panel || !field) return;
   genrePanelOpen = open;
+  if (!panel || !field) return;
   panel.hidden = !open;
   field.setAttribute("aria-expanded", open ? "true" : "false");
+  renderGenreChips();
+}
+
+// Opening the picker is a back step of its own; closing it by hand
+// retires that step. Rebuilding the form calls the raw version, so
+// a re-render never pushes or retires an entry.
+function setGenrePanel(open) {
+  if (!!genrePanelOpen === !!open) { setGenrePanelRaw(open); return; }
+  setGenrePanelRaw(open);
+  if (open) navPush("genre");
+  else navClose("genre");
 }
 
 function pickGenre(name) {
@@ -3363,11 +3595,12 @@ function saveDetails(book) {
   chain.then(function () {
     return postJson("/api/set-details", details);
   }).then(function (data) {
+    var wasEditing = detailEditing && state.detailId === book.id;
     detailEditing = false;
     editGenres = null;
     genreExpanded = {};
     genrePanelOpen = false;
-    return refreshData().then(function () { return data; });
+    return refreshData().then(function () { if (wasEditing) navClose("edit"); return data; });
   }).then(function (data) {
     var msg = "Saved.";
     if (data && data.new_filename) msg += " The Dropbox file will be renamed to " + data.new_filename + ".";
@@ -3447,15 +3680,25 @@ function addDetailToList(book) {
 // shelves, never to a stale series view.
 var deleteBookId = null;
 
-function openDeleteBook(book) {
+function openDeleteBookRaw(book) {
   deleteBookId = book.id;
   $("deleteTitle").textContent = book.title;
   $("deleteOverlay").hidden = false;
 }
 
-function closeDeleteBook() {
+function openDeleteBook(book) {
+  openDeleteBookRaw(book);
+  navPush("delete");
+}
+
+function closeDeleteBookRaw() {
   deleteBookId = null;
   $("deleteOverlay").hidden = true;
+}
+
+function closeDeleteBook() {
+  closeDeleteBookRaw();
+  navClose("delete");
 }
 
 function confirmDeleteBook() {
@@ -3466,9 +3709,12 @@ function confirmDeleteBook() {
     state.lists.forEach(function (l) {
       l.items = l.items.filter(function (bookId) { return bookId !== id; });
     });
-    closeDeleteBook();
-    closeSeries();
-    closeDetail();
+    closeDeleteBookRaw();
+    closeSeriesRaw();
+    closeDetailRaw();
+    navClose("delete");
+    navClose("series");
+    navClose("detail");
     render();
     showNotice("Book deleted. The file moves to review for deletion at the next nightly check.");
   }).catch(function (err) {
@@ -3480,6 +3726,7 @@ function confirmDeleteBook() {
 // ---- Lists view ----
 
 function openLists() {
+  if (!$("filtersPanel").hidden) { setFiltersOpenRaw(false); navClose("filters"); }
   listView.selectedId = null;
   listView.edit = false;
   listView.picker = false;
@@ -3487,9 +3734,14 @@ function openLists() {
   listView.confirmingDelete = false;
   renderLists();
   $("listsOverlay").hidden = false;
+  navPush("lists");
 }
 
-function closeLists() { $("listsOverlay").hidden = true; }
+function closeLists() {
+  $("listsOverlay").hidden = true;
+  navClose("lists");
+  updateTopBtn();
+}
 
 function renderLists() {
   var list = listView.selectedId !== null ? listById(listView.selectedId) : null;
@@ -3590,20 +3842,22 @@ function saveRename(list) {
   var name = input ? input.value.trim() : "";
   if (!name) { showNotice("Give the list a name first.", true); return; }
   postJson("/api/lists/rename", { id: list.id, name: name }).then(function () {
+    var wasRenaming = listView.renaming && !$("listsOverlay").hidden;
     listView.renaming = false;
-    return refreshData();
+    return refreshData().then(function () { if (wasRenaming) navClose("listRename"); });
   }).then(function () { showNotice("List renamed."); })
   .catch(function (err) { showNotice(err.message, true); });
 }
 
 function deleteList(list) {
   postJson("/api/lists/delete", { id: list.id }).then(function () {
+    var wasOpen = listView.selectedId === list.id && !$("listsOverlay").hidden;
     listView.selectedId = null;
     listView.edit = false;
     listView.picker = false;
     listView.renaming = false;
     listView.confirmingDelete = false;
-    return refreshData();
+    return refreshData().then(function () { if (wasOpen) navClose("list"); });
   }).then(function () { showNotice("List deleted."); })
   .catch(function (err) { showNotice(err.message, true); });
 }
@@ -3720,11 +3974,17 @@ function openSeries(name) {
   seriesName = name;
   renderSeries();
   $("seriesOverlay").hidden = false;
+  navPush("series");
+}
+
+function closeSeriesRaw() {
+  seriesName = null;
+  $("seriesOverlay").hidden = true;
 }
 
 function closeSeries() {
-  seriesName = null;
-  $("seriesOverlay").hidden = true;
+  closeSeriesRaw();
+  navClose("series");
 }
 
 function renderSeries() {
@@ -3756,9 +4016,16 @@ function renderSeries() {
 
 // ---- Wiring ----
 
-function setFiltersOpen(open) {
+function setFiltersOpenRaw(open) {
   $("filtersPanel").hidden = !open;
   $("filtersBtn").setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function setFiltersOpen(open) {
+  var wasOpen = !$("filtersPanel").hidden;
+  setFiltersOpenRaw(open);
+  if (open && !wasOpen) navPush("filters");
+  else if (!open && wasOpen) navClose("filters");
 }
 $("filtersBtn").addEventListener("click", function (e) {
   e.stopPropagation();
@@ -3851,11 +4118,13 @@ $("genreSel").addEventListener("change", function (e) { state.genre = e.target.v
 $("readSel").addEventListener("change", function (e) { state.readFilter = e.target.value; render(); });
 
 function setView(view) {
+  if (view === state.view) { render(); return; }
   state.view = view;
   $("coverView").classList.toggle("active", view === "cover");
   $("spineView").classList.toggle("active", view === "spine");
-  closeFlip(false);
+  if (flipBookId !== null) { closeFlipRaw(false); navClose("flip"); }
   render();
+  navPush("view");
 }
 $("coverView").addEventListener("click", function () { setView("cover"); });
 $("spineView").addEventListener("click", function () { setView("spine"); });
@@ -3872,9 +4141,10 @@ window.addEventListener("resize", function () {
 // The flip: tapping a spine slides the book out of the shelf and
 // turns it around to show the cover. The card starts on its spine
 // side, small and low, and turns to the cover side as it settles.
-function openFlip(id) {
+function openFlipRaw(id) {
   var book = bookById(id);
   if (!book) return;
+  flipBookId = id;
   var cover = safeCover(book.cover_url);
   var html = "";
   html += '<button type="button" class="flipface flipfront" data-flip-cover data-book-id="' + book.id + '" aria-label="' + esc(book.title) + " by " + esc(book.author || "") + '">';
@@ -3894,7 +4164,14 @@ function openFlip(id) {
   setTimeout(function () { $("flipCard").classList.add("open"); }, 30);
 }
 
-function closeFlip(animate) {
+function openFlip(id) {
+  if (!$("filtersPanel").hidden) { setFiltersOpenRaw(false); navClose("filters"); }
+  openFlipRaw(id);
+  if (flipBookId !== null) navPush("flip");
+}
+
+function closeFlipRaw(animate) {
+  flipBookId = null;
   if ($("flipOverlay").hidden) return;
   if (animate) {
     $("flipCard").classList.remove("open");
@@ -3904,11 +4181,19 @@ function closeFlip(animate) {
   }
 }
 
+function closeFlip(animate) {
+  closeFlipRaw(animate);
+  navClose("flip");
+}
+
 $("flipOverlay").addEventListener("click", function (e) {
   var coverBtn = e.target.closest("[data-flip-cover]");
   if (coverBtn) {
     var id = Number(coverBtn.getAttribute("data-book-id"));
-    closeFlip(false);
+    // The flipped cover is gone for good once its details open:
+    // back from the details goes to the shelves, like Close does.
+    closeFlipRaw(false);
+    navClose("flip");
     openDetail(id);
     return;
   }
@@ -3952,12 +4237,13 @@ $("detailBody").addEventListener("click", function (e) {
     genreExpanded = {};
     genrePanelOpen = false;
     renderDetail();
+    navPush("edit");
     var inp = $("editTitle");
     if (inp) { inp.focus(); inp.select(); }
   }
   else if (action === "save-details") saveDetails(book);
   else if (action === "set-locked-off") setLocked(book, false);
-  else if (action === "cancel-title-author") { detailEditing = false; editGenres = null; genreExpanded = {}; genrePanelOpen = false; renderDetail(); }
+  else if (action === "cancel-title-author") { detailEditing = false; editGenres = null; genreExpanded = {}; genrePanelOpen = false; renderDetail(); navClose("edit"); }
   else if (action === "genre-pick") { e.stopPropagation(); pickGenre(t.getAttribute("data-genre")); }
   else if (action === "genre-expand") { e.stopPropagation(); var p = t.getAttribute("data-genre"); genreExpanded[p] = !genreExpanded[p]; renderGenrePanel(); }
   else if (action === "genre-remove") { e.stopPropagation(); removeGenre(t.getAttribute("data-genre")); }
@@ -4021,13 +4307,19 @@ $("aboutOverlay").addEventListener("click", function (e) {
   var sec = h.parentElement;
   if (sec) sec.classList.toggle("collapsed");
 });
+function closeAbout() {
+  $("aboutOverlay").hidden = true;
+  navClose("about");
+}
 $("aboutBtn").addEventListener("click", function () {
+  if (!$("filtersPanel").hidden) { setFiltersOpenRaw(false); navClose("filters"); }
   var s = $("aboutSearch");
   if (s) s.value = "";
   filterAbout("");
   $("aboutOverlay").hidden = false;
+  navPush("about");
 });
-$("aboutClose").addEventListener("click", function () { $("aboutOverlay").hidden = true; });
+$("aboutClose").addEventListener("click", closeAbout);
 
 $("listsBody").addEventListener("click", function (e) {
   var t = e.target.closest("[data-action]");
@@ -4036,31 +4328,38 @@ $("listsBody").addEventListener("click", function (e) {
   if (action === "close-lists") { closeLists(); return; }
   if (action === "back-lists") {
     listView.selectedId = null; listView.edit = false; listView.picker = false;
-    listView.renaming = false; listView.confirmingDelete = false; renderLists(); return;
+    listView.renaming = false; listView.confirmingDelete = false; renderLists();
+    navClose("list"); return;
   }
   if (action === "create-list") { createList(); return; }
   if (action === "open-list") {
     listView.selectedId = Number(t.getAttribute("data-list-id"));
     listView.edit = false; listView.picker = false;
     listView.renaming = false; listView.confirmingDelete = false;
-    renderLists(); return;
+    renderLists();
+    navPush("list"); return;
   }
   if (action === "open-book") { openDetail(Number(t.getAttribute("data-book-id"))); return; }
   var list = listById(listView.selectedId);
   if (!list) return;
-  if (action === "toggle-edit") { listView.edit = !listView.edit; renderLists(); }
+  if (action === "toggle-edit") {
+    listView.edit = !listView.edit; renderLists();
+    if (listView.edit) navPush("listEdit"); else navClose("listEdit");
+  }
   else if (action === "toggle-picker") {
     listView.picker = !listView.picker; renderLists();
-    if (listView.picker) { var s = $("pickerSearch"); if (s) s.focus(); }
+    if (listView.picker) { navPush("listPicker"); var s = $("pickerSearch"); if (s) s.focus(); }
+    else navClose("listPicker");
   }
   else if (action === "start-rename") {
     listView.renaming = true; renderLists();
+    navPush("listRename");
     var inp = $("renameInput"); if (inp) { inp.focus(); inp.select(); }
   }
-  else if (action === "cancel-rename") { listView.renaming = false; renderLists(); }
+  else if (action === "cancel-rename") { listView.renaming = false; renderLists(); navClose("listRename"); }
   else if (action === "save-rename") { saveRename(list); }
-  else if (action === "start-delete") { listView.confirmingDelete = true; renderLists(); }
-  else if (action === "cancel-delete") { listView.confirmingDelete = false; renderLists(); }
+  else if (action === "start-delete") { listView.confirmingDelete = true; renderLists(); navPush("listDeleteConfirm"); }
+  else if (action === "cancel-delete") { listView.confirmingDelete = false; renderLists(); navClose("listDeleteConfirm"); }
   else if (action === "confirm-delete") { deleteList(list); }
   else if (action === "move-up") { moveInList(list, Number(t.getAttribute("data-book-id")), "up"); }
   else if (action === "move-down") { moveInList(list, Number(t.getAttribute("data-book-id")), "down"); }
@@ -4074,9 +4373,10 @@ $("seriesBody").addEventListener("click", function (e) {
   if (!t) return;
   var action = t.getAttribute("data-action");
   if (action === "close-series") { closeSeries(); return; }
-  // The series overlay sits above the details dialog, so close it
-  // first: opening the book then shows its details on top.
-  if (action === "open-series-book") { var id = Number(t.getAttribute("data-book-id")); closeSeries(); openDetail(id); return; }
+  // The series overlay sits above the details dialog, so hide it
+  // first: opening the book then shows its details on top. Its
+  // history entry stays live, so back returns to the series.
+  if (action === "open-series-book") { var id = Number(t.getAttribute("data-book-id")); closeSeriesRaw(); openDetail(id); return; }
 });
 
 $("deleteBody").addEventListener("click", function (e) {
@@ -4103,7 +4403,7 @@ $("listsBody").addEventListener("keydown", function (e) {
 document.querySelectorAll(".backdrop").forEach(function (b) {
   b.addEventListener("click", function () {
     if (b.parentElement.id === "listsOverlay") closeLists();
-    else if (b.parentElement.id === "aboutOverlay") $("aboutOverlay").hidden = true;
+    else if (b.parentElement.id === "aboutOverlay") closeAbout();
     else if (b.parentElement.id === "seriesOverlay") closeSeries();
     else if (b.parentElement.id === "deleteOverlay") closeDeleteBook();
   });
@@ -4115,7 +4415,7 @@ document.addEventListener("keydown", function (e) {
   else if (!$("seriesOverlay").hidden) closeSeries();
   else if (!$("detailOverlay").hidden) closeDetail();
   else if (!$("listsOverlay").hidden) closeLists();
-  else if (!$("aboutOverlay").hidden) $("aboutOverlay").hidden = true;
+  else if (!$("aboutOverlay").hidden) closeAbout();
   else if (!$("filtersPanel").hidden) setFiltersOpen(false);
   else if (!$("flipOverlay").hidden) closeFlip(true);
 });
@@ -4145,6 +4445,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(function () {});
 }
 
+navInit();
 loadList();
 </script>
 </body>
